@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxvix Access</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ===== FONDO ===== */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-5;
+
+    background:
+    radial-gradient(circle at top,
+    #1a0629 0%,
+    #090909 45%,
+    #000000 100%);
+}
+
+/* ===== GLOWS ===== */
+
+.glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:0.22;
+    z-index:-4;
+}
+
+.glow1{
+    width:350px;
+    height:350px;
+    background:#8b5cf6;
+    top:-100px;
+    left:-100px;
+    animation:moveGlow1 10s infinite alternate;
+}
+
+.glow2{
+    width:300px;
+    height:300px;
+    background:#6d28d9;
+    bottom:-100px;
+    right:-100px;
+    animation:moveGlow2 12s infinite alternate;
+}
+
+@keyframes moveGlow1{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(120px,60px);
+    }
+
+}
+
+@keyframes moveGlow2{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-120px,-70px);
+    }
+
+}
+
+/* ===== PARTICULAS ===== */
+
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    background:#b46cff;
+    border-radius:50%;
+    opacity:0.6;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(110vh);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+
+}
+
+/* ===== CONTENIDO ===== */
+
+.container{
+    width:100%;
+    max-width:850px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:42px;
+    letter-spacing:3px;
+    text-shadow:0 0 20px rgba(180,108,255,0.5);
+    word-break:break-word;
+}
+
+.hero p{
+    margin-top:10px;
+    color:#b5b5b5;
+    font-size:14px;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+    width:100%;
+
+    background:rgba(15,15,15,0.78);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    border-radius:20px;
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,0.45),
+    0 0 20px rgba(139,92,246,0.08);
+}
+
+.card h2{
+    color:#c084fc;
+    margin-bottom:18px;
+    font-size:22px;
+    word-break:break-word;
+}
+
+.bigtext{
+    color:#d6d6d6;
+    font-size:14px;
+    line-height:1.8;
+    word-break:break-word;
+}
+
+.notice{
+    margin-top:20px;
+
+    background:rgba(139,92,246,0.08);
+
+    border:1px solid rgba(139,92,246,0.15);
+
+    padding:18px;
+
+    border-radius:12px;
+
+    color:#d8c4ff;
+
+    font-size:13px;
+
+    word-break:break-word;
+}
+
+/* ===== GENERADOR ===== */
+
+.generator{
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+}
+
+.generator::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:220%;
+    height:220%;
+
+    background:
+    linear-gradient(
+        45deg,
+        transparent,
+        rgba(139,92,246,0.06),
+        transparent
+    );
+
+    animation:rotate 8s linear infinite;
+}
+
+@keyframes rotate{
+
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+
+}
+
+.code{
+
+    position:relative;
+    z-index:2;
+
+    background:#090909;
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    padding:22px;
+
+    border-radius:14px;
+
+    margin-bottom:20px;
+
+    font-size:23px;
+
+    letter-spacing:2px;
+
+    color:white;
+
+    min-height:72px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    word-break:break-word;
+
+    box-shadow:
+    0 0 20px rgba(139,92,246,0.18);
+
+    animation:pulse 2s infinite;
+
+    transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow:0 0 15px rgba(139,92,246,0.15);
+    }
+
+    50%{
+        box-shadow:0 0 35px rgba(139,92,246,0.35);
+    }
+
+    100%{
+        box-shadow:0 0 15px rgba(139,92,246,0.15);
+    }
+
+}
+
+button{
+
+    position:relative;
+    z-index:2;
+
+    background:
+    linear-gradient(
+        90deg,
+        #7c3aed,
+        #a855f7
+    );
+
+    border:none;
+
+    color:white;
+
+    padding:13px 26px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    transition:0.3s;
+
+    width:100%;
+    max-width:260px;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px rgba(168,85,247,0.45);
+
+}
+
+/* ===== FOOTER ===== */
+
+.footer{
+    text-align:center;
+    color:#777;
+    font-size:12px;
+    padding:30px;
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:900px){
+
+    .container{
+        max-width:95%;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .card{
+        padding:24px;
+    }
+
+    .bigtext{
+        font-size:13px;
+    }
+
+}
+
+/* ===== CELULAR ===== */
+
+@media(max-width:600px){
+
+    .container{
+        padding:25px 14px;
+    }
+
+    .hero{
+        margin-bottom:20px;
+    }
+
+    .hero h1{
+        font-size:28px;
+        letter-spacing:1px;
+    }
+
+    .hero p{
+        font-size:12px;
+    }
+
+    .card{
+        padding:18px;
+        border-radius:16px;
+    }
+
+    .card h2{
+        font-size:18px;
+    }
+
+    .bigtext{
+        font-size:12px;
+        line-height:1.7;
+    }
+
+    .notice{
+        font-size:12px;
+        padding:14px;
+    }
+
+    .code{
+        font-size:14px;
+        padding:18px;
+        letter-spacing:1px;
+        min-height:65px;
+    }
+
+    button{
+        width:100%;
+        font-size:13px;
+        padding:12px;
+    }
+
+    .footer{
+        font-size:11px;
+        padding:20px;
+    }
+
+}
+
+/* ===== CELULARES MUY CHICOS ===== */
+
+@media(max-width:380px){
+
+    .hero h1{
+        font-size:24px;
+    }
+
+    .code{
+        font-size:12px;
+    }
+
+    .bigtext{
+        font-size:11px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>Luxvix Access</h1>
+
+        <p>Key Verification System</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Información</h2>
+
+        <div class="bigtext">
+
+            Xeno Executor fue diseñado para ofrecer una experiencia mucho más estable,
+            optimizada y avanzada dentro de Roblox, permitiendo ejecutar scripts complejos
+            con mejor compatibilidad y menor cantidad de errores visuales o cierres
+            inesperados.
+
+            <br><br>
+
+            Luxvix Access fue desarrollado específicamente para Xeno Executor utilizando
+            métodos privados y estructuras internas que no son compatibles con Delta
+            ni otros ejecutores móviles similares.
+
+            <br><br>
+
+            Intentar ejecutar el sistema fuera del entorno soportado puede generar
+            errores visuales, fallos de carga o impedir el funcionamiento correcto
+            del script.
+
+        </div>
+
+        <div class="notice">
+
+            ⚠️ Compatible únicamente con Xeno Executor.
+
+        </div>
+
+    </div>
+
+    <div class="card generator">
+
+        <h2>Generador Oficial</h2>
+
+        <div class="code" id="code">
+
+            CLICK EN GENERAR
+
+        </div>
+
+        <button onclick="generateCode()">
+
+            GENERAR CÓDIGO
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    © Luxvix Access
+
+</div>
+
+<script>
+
+/* ===== PARTICULAS ===== */
+
+const particles =
+document.getElementById("particles");
+
+for(let i = 0; i < 90; i++){
+
+    let particle =
+    document.createElement("div");
+
+    particle.classList.add("particle");
+
+    let size =
+    Math.random() * 3 + 1;
+
+    particle.style.width =
+    size + "px";
+
+    particle.style.height =
+    size + "px";
+
+    particle.style.left =
+    Math.random() * 100 + "vw";
+
+    particle.style.top =
+    Math.random() * 100 + "vh";
+
+    particle.style.animationDuration =
+    (Math.random() * 10 + 8) + "s";
+
+    particle.style.opacity =
+    Math.random();
+
+    particles.appendChild(particle);
+
+}
+
+/* ===== GENERADOR ===== */
+
+function generateCode(){
+
+    const code =
+    document.getElementById("code");
+
+    code.style.opacity = "0";
+
+    code.style.transform =
+    "scale(0.7) rotate(-3deg)";
+
+    setTimeout(() => {
+
+        code.innerHTML =
+        "LuxvixScript060526";
+
+        code.style.opacity = "1";
+
+        code.style.transform =
+        "scale(1) rotate(0deg)";
+
+    }, 250);
+
+}
+
+</script>
+
+</body>
+</html>
